@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulador de Entregas (FIFO) — Polo Vila Velha</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+
+    <section class="queue card">
+      <div class="section-title">
+        <h2>Fila de Entregas</h2>
+        <span id="queueCount" class="badge">0 na fila</span>
+      </div>
+      <p class="caption">O primeiro da lista é o próximo a ser entregue.</p>
+      <ol id="queueList" class="list">
+
+      </ol>
+      <div class="buttons">
+        <button id="addBtn" class="btn">Adicionar Pacote</button>
+        <button id="deliverBtn" class="btn btn-primary">Entregar</button>
+      </div>
+    </section>
+
+    <section class="history card">
+      <h2>Histórico de Entregas</h2>
+      <ul id="historyList" class="list history-list">
+    
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <small>IFES • © 2025 João Antônio Covre • Polo Vila Velha</small>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+
+  <!-- Modals -->
+  <div id="modalAdd" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="modalAddTitle">
+    <div class="modal" role="document">
+      <div class="modal-header">
+        <h3 id="modalAddTitle">Adicionando pacote…</h3>
+      </div>
+      <div class="modal-body">
+        <lottie-player src="assets/lotties/pack.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+        <p class="modal-text">Aguarde, preparando dados do destinatário.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalDeliver" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="modalDeliverTitle">
+    <div class="modal" role="document">
+      <div class="modal-header">
+        <h3 id="modalDeliverTitle">Processando entrega</h3>
+      </div>
+      <div class="modal-body">
+        <lottie-player src="assets/lotties/delivery.json" background="transparent"  speed="1"  style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+        <p id="deliverMessage" class="modal-text">Saiu para entrega</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
